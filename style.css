@@ -1,0 +1,149 @@
+body {
+  margin: 0;
+  background-image:linear-gradient(to bottom, rgba(5, 5, 5, 0.6), rgba(5, 5, 5, 0.6)), 
+                      url('https://images.pexels.com/photos/956999/milky-way-starry-sky-night-sky-star-956999.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1');
+  background-size: cover;
+  background-position: center;
+  overflow: hidden;
+  font-family:'Times New Roman', Times, serif;
+  color:#f3f3f7;
+}
+
+/* SCREENS */
+.screen {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  text-align: center;
+  padding-top: 60px;
+  display: none;
+}
+.screen.active { display: block; }
+
+/* GLOW TITLE */
+.glow {
+  font-size: 4rem;
+  text-shadow: 0 0 15px #ff66ff, 0 0 25px #ff3399;
+  animation: glowPulse 1.8s infinite alternate;
+}
+
+@keyframes glowPulse {
+  from { text-shadow: 0 0 10px #ad80ad; }
+  to { text-shadow: 0 0 25px #a181a1; }
+}
+
+/* SCROLL OPEN ANIMATION */
+.scroll-box {
+  width: 70%;
+  margin: auto;
+  background: rgba(255,255,255,0.1);
+  border-radius: 20px;
+  padding: 20px;
+  animation: scrollOpen 1.4s ease-out;
+}
+
+@keyframes scrollOpen {
+  from { transform: scaleY(0); opacity: 0; }
+  to { transform: scaleY(1); opacity: 1; }
+}
+
+/* TYPEWRITER EFFECT */
+.typewriter h2, .typewriter li {
+  overflow: hidden;
+  white-space: nowrap;
+  width: 0;
+  animation: typing 2s steps(30) forwards;
+}
+
+.typewriter li:nth-child(1) { animation-delay: 1s; }
+.typewriter li:nth-child(2) { animation-delay: 2s; }
+.typewriter li:nth-child(3) { animation-delay: 3s; }
+.typewriter li:nth-child(4) { animation-delay: 4s; }
+.typewriter li:nth-child(5) { animation-delay: 5s; }
+
+@keyframes typing {
+  from { width: 0; }
+  to { width: 100%; }
+}
+
+/* START BUTTON GLOW */
+.start-glow {
+  margin-top: 20px;
+  padding: 15px 40px;
+  font-size: 1.3rem;
+  border-radius: 30px;
+  border: none;
+  cursor: pointer;
+  background: #f4f0f0;
+  color: rgb(12, 12, 12);
+  box-shadow: 0 0 15px #efecee;
+  animation: glowBtn 1.5s infinite alternate;
+}
+.start-glow:hover {
+  background: #e0d6d6;
+}
+
+@keyframes glowBtn {
+  from { box-shadow: 0 0 10px #0b0b0b; }
+  to { box-shadow: 0 0 25px #040404; }
+}
+
+/* SCOREBOARD */
+#scoreboard {
+  position: absolute;
+  top: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 1.8rem;
+  display: flex;
+  gap: 50px;
+}
+
+/* BALLOONS */
+.balloon {
+  position: absolute;
+  width: 60px;
+  height: 80px;
+  border-radius: 50%;
+  cursor: pointer;
+  animation: floatUp 5s linear forwards;
+  box-shadow: 0 0 25px currentColor;
+}
+
+@keyframes floatUp {
+  from { transform: translateY(0); }
+  to { transform: translateY(-120vh); opacity: 0; }
+}
+
+/* BOMB */
+.bomb {
+  width: 60px;
+  height: 60px;
+  background: black;
+  border-radius: 50%;
+  box-shadow: 0 0 20px red;
+  position: absolute;
+  animation: floatUp 5s linear forwards;  /* <-- added */
+}
+
+
+/* PARTICLES */
+.particle {
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  pointer-events: none;
+  opacity: 1;
+  transition: transform 0.6s ease-out, opacity 0.6s ease-out;
+  box-shadow: 0 0 10px currentColor;
+  z-index: 9999;
+}
+
+/* END SCREEN */
+#end-screen {
+  display: none;
+}
+#end-screen.active {
+  display: block;
+}

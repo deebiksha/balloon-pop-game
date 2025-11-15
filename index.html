@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Balloon Pop Game</title>
+      <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- START SCREEN -->
+  <div id="start-screen" class="screen active">
+    <div class="scroll-box">
+      <h1 class="glow">🎈 Balloon Pop Game 🎈</h1>
+
+      <div class="instructions typewriter">
+        <h2>➡️How to Play</h2>
+        <ul>
+          <li><h3>🎈 Pop the colorful balloons</h3></li>
+          <li><h3>💣 Avoid popping bombs </h3></li>
+          <li><h3>⏱ You have 60 seconds</h3></li>
+          <li><h3>✨ Balloon = +1 point</h3></li>
+          <li><h3>❌ Bomb = -5 points </h3></li>
+        </ul>
+      </div>
+    </div>
+
+    <button id="start-btn" class="start-glow">Start Game Folks🤞</button>
+  </div>
+  <section id="hero">
+        <div class="container">
+            <div class="hero-content">
+            </div>
+
+  <!-- SCORE BOARD -->
+  <div id="scoreboard" class="hidden">
+    <span>Time: <span id="time"></span></span>
+    <span>Score: <span id="score">0</span></span>
+  </div>
+
+  <!-- BALLOON AREA -->
+  <div id="balloon-container"></div>
+
+  <!-- END SCREEN -->
+  <div id="end-screen" class="screen hidden">
+    <h1>Game Over!</h1>
+    <p><h2>Your final score: </h2><span id="final-score">0</span></p>
+    <button id="play-again">Play Again</button>
+  </div>
+
+  <audio id="pop-sound" src="pop.mp3"></audio>
+
+<script src="script.js"></script>
+</body>
+</html>
